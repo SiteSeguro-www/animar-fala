@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes drawStrokeLucide {
+  0% {
+    stroke-dashoffset: 200;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.draw-anim-icon svg path,
+.draw-anim-icon svg line,
+.draw-anim-icon svg polyline,
+.draw-anim-icon svg polygon,
+.draw-anim-icon svg circle,
+.draw-anim-icon svg rect,
+.draw-anim-icon svg ellipse {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: drawStrokeLucide 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes drawPath {
+  0% {
+    stroke-dashoffset: 2000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.draw-path path {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  animation: drawPath 3s linear forwards;
+}
+
+.draw-loop {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: loopDrawAnim 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@keyframes dash {
+  from { stroke-dashoffset: 200; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes loopDrawAnim {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0.1;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  95% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+
+body {
+  background-color: #050505;
+  color: #fff;
+  margin: 0;
+  overflow: hidden;
+}

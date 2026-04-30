@@ -1,0 +1,8 @@
+{
+  "name": "Live Visualizer AI",
+  "description": "Transforms live speech into a dynamic visual whiteboard with simple vector illustrations.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": []
+}
